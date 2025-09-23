@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import appRoutes from '.';
 import rootRoutes from './api/root/root.controller';
+import userRouter from './api/v1/routes/usersRoute';
 
 const app: Application = express();
 
@@ -15,4 +16,8 @@ app.use(express.urlencoded({ extended: true }));
 //add all them routes here
 app.use(rootRoutes); // this contains the routes localhost:port/ and localhost:port/health
 app.use('/api', appRoutes);
+app.use('/api/v1/users', userRouter);
+
+// Error handling middleware
+
 export default app;

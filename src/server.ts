@@ -1,6 +1,7 @@
 import http from 'http';
 import 'reflect-metadata';
 import config from './config/config';
+import connectDb from './config/db';
 import app from './app';
 
 class Server {
@@ -58,6 +59,7 @@ class Server {
 }
 
 (async () => {
+  await connectDb();
   const server = new Server();
   await server.start();
 })();
